@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Tracker</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+    <div class="container-fluid d-flex justify-content-center align-items-center min-vh-100" style="background-image: url('ai-generated-8723233_1280.jpg'); background-size: cover; background-position: center;">
+        <div class="container bg-dark bg-opacity-75 rounded p-5">
+            <header class="text-center mb-4">
+                <h1 class="text-white">Investment Tracker</h1>
+            </header>
+
+            <div id="home" class="page-content text-white">
+                <div class="mb-3">
+                    <button class="btn custom-btn w-100 mb-2" onclick="showPage('add-assets')">Add Assets</button>
+                    <button class="btn custom-btn w-100 mb-2" onclick="showPage('portfolio')">Portfolio</button>
+                    <button class="btn custom-btn w-100 mb-2" onclick="showPage('profile')">Profile</button>
+                    <button class="btn custom-btn w-100 mb-2" onclick="showPage('signout')">Sign Out</button>
+                </div>
+            </div>
+
+            <!-- Add Assets Form -->
+            <div id="add-assets" class="page-content hidden">
+                <form>
+                    <div class="mb-3">
+                        <label for="investment-type" class="form-label text-white">Investment Type</label>
+                        <input type="text" class="form-control" id="investment-type">
+                    </div>
+                    <div class="mb-3">
+                        <label for="amount" class="form-label text-white">Amount</label>
+                        <input type="number" class="form-control" id="amount">
+                    </div>
+                    <div class="mb-3">
+                        <label for="start-date" class="form-label text-white">Start Date</label>
+                        <input type="date" class="form-control" id="start-date">
+                    </div>
+                    <div class="mb-3">
+                        <label for="maturity" class="form-label text-white">Maturity Date</label>
+                        <input type="date" class="form-control" id="maturity">
+                    </div>
+                    <div class="mb-3">
+                        <label for="profit" class="form-label text-white">Profit to Date</label>
+                        <input type="number" class="form-control" id="profit">
+                    </div>
+                    <button type="submit" class="btn custom-btn w-100">Save Asset</button>
+                </form>
+            </div>
+
+            <!-- Portfolio Page -->
+            <div id="portfolio" class="page-content hidden">
+                <h3>Portfolio Overview</h3>
+                <p class="text-white">Track all your investments here!</p>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile" class="page-content hidden">
+                <h3>Profile Details</h3>
+                <p class="text-white">Manage your personal information here!</p>
+            </div>
+
+            <!-- Sign Out Page -->
+            <div id="signout" class="page-content hidden">
+                <h3 class="text-white">Sign Out</h3>
+                <button class="btn custom-btn w-100" onclick="signOut()">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            let pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            // Show the selected page
+            let selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.remove('hidden');
+            }
+        }
+
+        function signOut() {
+            alert("You have been signed out.");
+            showPage('home');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+/* Full screen background with image */
+body {
+    font-family: Arial, sans-serif;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+/* Center the container and add a slight dark overlay */
+.container {
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 15px;
+}
+
+/* Page Content (for individual pages like Add Assets, Profile, etc.) */
+.page-content {
+    display: none; /* Hide all pages by default */
+}
+
+/* Display pages when needed */
+.page-content:not(.hidden) {
+    display: block;
+}
+
+/* Custom Button Style */
+.custom-btn {
+    padding: 8px 15px;
+    font-size: 14px;
+    text-transform: uppercase;
+    border-radius: 30px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+    background-color: #FF6F61;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.custom-btn:focus {
+    outline: none;
+}
+
+/* Page Headers */
+h3, h1 {
+    font-size: 24px;
+    text-transform: capitalize;
+}
+
+/* Adjustments for smaller screens */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .custom-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+}
